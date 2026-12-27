@@ -115,6 +115,21 @@ without trusting its history.
   forgery needs signatures (pair with a signed-log crate).
 - `fingerprint()` is FNV-1a, a convergence check, not a commitment.
 
+## Not this? Look next
+
+- Single process, need double-spend made a compile error? Use [linear-budget](https://github.com/SuperInstance/linear-budget) (move-only tokens). This crate is the multi-replica half: rights conserved under partition/merge.
+- Need a general CRDT (text, sets, maps)? Not here: a bounded counter/pool with escrow rights only. Fixed replica set at genesis; no Byzantine tolerance — a forged spent counter breaks conservation, `audit()` detects but cannot prevent.
+
+## Goes with
+
+Recipe: mint total in [linear-budget](https://github.com/SuperInstance/linear-budget) locally → distribute spending rights as escrow here → replicas spend under partition → merge → `audit()` verifies conservation; audit totals in [conservation-core](https://github.com/SuperInstance/conservation-core) `Ledger`. Rights in flight are unspendable until transfer merges, by design.
+
+## Help improve / expand
+
+- Dynamic membership via epoch protocol: state the genesis/epoch invariant; test join-under-partition cannot overdraw.
+- Signed spent counters (Byzantine resistance): name the signature scheme boundary; forgery test must fail audit.
+- An interleaving that overdraws falsifies the guarantee — submit the merge order.
+
 ## Where this fits
 
 One of the certificate-and-honesty family from the scouting report:
