@@ -8,8 +8,8 @@ description = "Invariant-preserving escrow CRDT: replicas spend from a shared bu
 homepage = "https://crates.io/crates/escrow-crdt"
 documentation = "https://docs.rs/escrow-crdt"
 readme = "README.md"
-keywords = ["crdt", "escrow", "budget", "distributed", "invariant"]
-categories = ["distributed", "mathematics", "algorithms"]
+keywords = ["crdt", "escrow", "budget", "concurrency", "invariant"]
+categories = ["concurrency", "mathematics", "algorithms"]
 
 [dependencies]
 
