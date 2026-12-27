@@ -1,0 +1,17 @@
+[package]
+name = "escrow-crdt"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/SuperInstance/escrow-crdt"
+description = "Invariant-preserving escrow CRDT: replicas spend from a shared budget under partition and merge without ever overdrawing it"
+homepage = "https://crates.io/crates/escrow-crdt"
+documentation = "https://docs.rs/escrow-crdt"
+readme = "README.md"
+keywords = ["crdt", "escrow", "budget", "distributed", "invariant"]
+categories = ["distributed", "mathematics", "algorithms"]
+
+[dependencies]
+
+[profile.release]
+overflow-checks = true
