@@ -79,23 +79,6 @@ assert_eq!(a.my_rights(), 70);
 `BoundedPool` states the same invariant as a floor ("inventory never
 below 40") for pools, seats and reserves.
 
-## Measured: partition budget (Thor revisit, 2026-12-27)
-
-From the Thor-scale revisit of the CRDT intra-chip research package
-(SuperInstance-papers, `white-papers/thor-revisit/01-crdt-thor-revisit.md`).
-Seeded Python model, N=256 replicas, budget 10,000, 50/50 partition for
-half the run: an ungoverned shared counter overspent the budget by
-**+401%** under partition. Escrow overspend: **0** in every arm, by
-construction. The falsifiable question was stranding — with demand at
-60% of budget, Zipf-skewed: static rights left 39.5% of demand unmet;
-gossip-rebalanced rights left **0.5–0.8%** unmet and stranded within
-0.4 points of the theoretical floor (the 40% of budget nobody demanded).
-
-The same three-arm contrast runs against this crate at N=8 in
-`examples/partition_budget.rs` (ungoverned overspend 24,075 on a 10,000
-budget; static escrow unmet 739; rebalanced escrow unmet 0), with the
-audit invariant asserted at every step.
-
 ## The honest price
 
 Availability. A replica with no rights cannot spend, even if the

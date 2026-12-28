@@ -87,7 +87,7 @@ fn bounded_pool_respects_floor() {
 /// all fingerprints agree (convergence) and spent ≤ budget.
 #[test]
 fn random_partition_schedules_preserve_invariant() {
-    for seed in 1..40u64 {
+    for seed in 1..=40u64 {
         let mut rng = Rng(seed.wrapping_mul(0x9e37_79b9_7f4a_7c15) | 1);
         let alloc = [40u64, 25, 15, 10, 10];
         let n = alloc.len();
